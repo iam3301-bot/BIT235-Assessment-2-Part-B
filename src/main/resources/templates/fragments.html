@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(page)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title th:text="${page} + ' | Field Notes'">Field Notes</title>
+  <link rel="icon" href="/images/logo.svg">
+  <link rel="stylesheet" href="/css/wiki.css">
+  <script src="/js/forms.js" defer></script>
+</head>
+<body>
+<header th:fragment="nav">
+  <div class="bar">
+    <a class="wordmark" href="/"><img width="38" height="38" src="/images/logo.svg" alt="">Field Notes</a>
+    <nav aria-label="Main">
+      <a href="/">Home</a><a href="/articles">Articles</a>
+      <a href="/categories">Categories</a><a href="/admin">Admin</a>
+    </nav>
+    <form action="/logout" method="post" th:if="${session.administrator != null}">
+      <input th:replace="~{fragments :: key}">
+      <button class="quiet">Log out</button>
+    </form>
+    <a th:unless="${session.administrator != null}" class="signin" href="/login">Log in</a>
+  </div>
+</header>
+<input th:fragment="key" type="hidden" name="formKey" th:value="${session.formKey}">
+<footer th:fragment="foot"><div class="bar">
+  <span>Field Notes &nbsp; / &nbsp; Web master &middot; Donghan Shi</span>
+  <a href="/">Back to home ↑</a>
+</div></footer>
+</body>
+</html>

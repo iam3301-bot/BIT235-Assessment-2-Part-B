@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Categories')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <p class="notice" th:if="${notice}" th:text="${notice}" role="status"></p>
+  <p class="warning" th:if="${errorMessage}" th:text="${errorMessage}" role="alert"></p>
+  <h1>Categories</h1>
+  <p>Choose a category to browse its articles.</p>
+  <p th:if="${topics.isEmpty()}">No categories yet.</p>
+  <section class="topics">
+    <a class="topic" th:each="topic,stat : ${topics}" th:href="@{/categories/{id}(id=${topic.id})}">
+      <span class="serial" th:text="${#numbers.formatInteger(stat.count,2)}"></span>
+      <h2 th:text="${topic.name}"></h2>
+      <p th:text="${topic.description}"></p>
+      <span class="read">View articles →</span>
+    </a>
+  </section>
+</main>
+<footer th:replace="~{fragments :: foot}"></footer>
+</body>
+</html>

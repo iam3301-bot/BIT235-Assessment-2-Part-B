@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <p class="notice" th:if="${notice}" th:text="${notice}" role="status"></p>
+  <p class="warning" th:if="${errorMessage}" th:text="${errorMessage}" role="alert"></p>
+  <div class="line"><h1>Admin console</h1>
+    <span>Signed in as <strong th:text="${session.administrator}"></strong></span>
+  </div>
+  <div class="actions">
+    <a class="button" href="/admin/articles/new">New article</a>
+    <a class="button quiet" href="/admin/categories/new">New category</a>
+    <a class="danger" href="/admin/articles/delete">Delete articles</a>
+  </div>
+  <div class="workspace">
+    <section>
+      <h2>Articles <small th:text="${items.size()}"></small></h2>
+      <p th:if="${items.isEmpty()}">No articles yet.</p>
+      <div class="row" th:each="item : ${items}">
+        <div><span class="tag" th:text="${item.category.name}"></span>
+        <h3><a th:href="@{/articles/{id}(id=${item.id})}" th:text="${item.title}"></a></h3></div>
+        <a th:href="@{/admin/articles/{id}/edit(id=${item.id})}">Edit</a>
+      </div>
+    </section>
+    <section id="topics">
+      <h2>Categories <small th:text="${topics.size()}"></small></h2>
+      <p th:if="${topics.isEmpty()}">Add a category before writing an article.</p>
+      <div class="row" th:each="topic : ${topics}">
+        <strong th:text="${topic.name}"></strong>
+        <a th:href="@{/admin/categories/{id}/edit(id=${topic.id})}">Edit</a>
+        <form th:action="@{/admin/categories/{id}/delete(id=${topic.id})}" method="post" data-confirm="Delete this category?" th:attr="data-label=${topic.name}">
+          <input th:replace="~{fragments :: key}"><button class="danger">Delete</button>
+        </form>
+      </div>
+      <p class="hint">Move all articles before deleting their category.</p>
+    </section>
+  </div>
+</main>
+<footer th:replace="~{fragments :: foot}"></footer>
+</body>
+</html>

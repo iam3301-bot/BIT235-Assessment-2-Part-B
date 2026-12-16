@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Article editor')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <p class="notice" th:if="${notice}" th:text="${notice}" role="status"></p>
+  <p class="warning" th:if="${errorMessage}" th:text="${errorMessage}" role="alert"></p>
+  <section class="editor">
+    <a class="back" href="/admin">← Admin console</a>
+    <h1 th:text="${id == null ? 'Create article' : 'Edit article'}"></h1>
+    <form action="/admin/articles/save" method="post" data-confirm="Save this article?">
+      <input th:replace="~{fragments :: key}">
+      <input type="hidden" name="id" th:if="${id != null}" th:value="${id}">
+      <label for="title">Title</label>
+      <input id="title" name="title" required maxlength="100" th:value="${title}" placeholder="Article title">
+      <label for="categoryId">Category</label>
+      <select id="categoryId" name="categoryId" required>
+        <option value="">Choose a category</option>
+        <option th:each="c : ${topics}" th:value="${c.id}" th:text="${c.name}" th:selected="${c.id == categoryId}"></option>
+      </select>
+      <p th:if="${topics.isEmpty()}"><a href="/admin/categories/new">Create a category first</a></p>
+      <label for="body">Article text</label>
+      <textarea id="body" name="body" required maxlength="6000" rows="6" th:text="${body}"></textarea>
+      <div class="actions"><button>Save article</button><a href="/admin">Cancel</a></div>
+    </form>
+  </section>
+</main>
+<footer th:replace="~{fragments :: foot}"></footer>
+</body>
+</html>

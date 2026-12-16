@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Request error')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <p class="notice" th:if="${notice}" th:text="${notice}" role="status"></p>
+  <p class="warning" th:if="${errorMessage}" th:text="${errorMessage}" role="alert"></p>
+  <section class="editor">
+    <span class="kicker" th:text="${status}"></span>
+    <h1 th:text="${status == 404 ? 'Page not found' : 'Request failed'}"></h1>
+    <p>Open the latest page and try again.</p>
+    <a href="/">Return home</a>
+  </section>
+</main>
+<footer th:replace="~{fragments :: foot}"></footer>
+</body>
+</html>

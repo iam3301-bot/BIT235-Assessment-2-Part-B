@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Delete articles')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <p class="notice" th:if="${notice}" th:text="${notice}" role="status"></p>
+  <p class="warning" th:if="${errorMessage}" th:text="${errorMessage}" role="alert"></p>
+  <a href="/admin" class="back">← Admin console</a>
+  <h1>Delete articles</h1>
+  <p>Review each article before removing it permanently.</p>
+  <p th:if="${items.isEmpty()}">No articles to delete.</p>
+  <div th:each="item : ${items}" class="row">
+    <div><span th:text="${item.category.name}" class="tag"></span>
+      <h3><a th:href="@{/articles/{id}(id=${item.id})}" th:text="${item.title}"></a></h3></div>
+    <form th:action="@{/admin/articles/{id}/delete(id=${item.id})}" method="post" data-confirm="Delete this article?" th:attr="data-label=${item.title}">
+      <input th:replace="~{fragments :: key}"><button class="danger">Delete</button>
+    </form>
+  </div>
+</main>
+<footer th:replace="~{fragments :: foot}"></footer>
+</body>
+</html>

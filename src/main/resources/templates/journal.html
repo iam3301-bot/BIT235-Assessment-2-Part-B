@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Browse')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <p class="notice" th:if="${notice}" th:text="${notice}" role="status"></p>
+  <p class="warning" th:if="${errorMessage}" th:text="${errorMessage}" role="alert"></p>
+  <section class="hero" th:if="${home}">
+    <div><span class="kicker">A naturalist’s wiki</span>
+      <h1>Life by the water</h1>
+      <p>A field guide to birds, plants and the changing shoreline.</p>
+    </div>
+    <img src="/images/coast.svg" alt="">
+  </section>
+  <section th:if="${topic != null}">
+    <a class="back" href="/categories">← All categories</a>
+    <h1 th:text="${topic.name}"></h1><p th:text="${topic.description}"></p>
+  </section>
+  <div class="line" th:unless="${topic != null}">
+    <h2 th:if="${home}">Recent articles</h2>
+    <h1 th:unless="${home}">Articles</h1>
+    <a th:if="${home}" href="/articles">All articles →</a>
+    <form th:unless="${home}" action="/articles" class="search">
+      <input type="search" aria-label="Search articles" name="q" placeholder="Search articles" maxlength="100" th:value="${q}">
+      <button>Search</button>
+    </form>
+  </div>
+  <p class="empty" th:if="${items.isEmpty()}">No articles found. <a href="/articles">Browse all articles</a></p>
+  <section class="cards">
+    <article th:each="item : ${items}">
+      <a class="tag" th:href="@{/categories/{id}(id=${item.category.id})}" th:text="${item.category.name}"></a>
+      <h3><a th:href="@{/articles/{id}(id=${item.id})}" th:text="${item.title}"></a></h3>
+      <p th:text="${item.preview()}"></p>
+      <a class="read" th:href="@{/articles/{id}(id=${item.id})}">Read more →</a>
+    </article>
+  </section>
+</main>
+<footer th:replace="~{fragments :: foot}"></footer>
+</body>
+</html>

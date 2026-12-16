@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Category editor')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <p class="notice" th:if="${notice}" th:text="${notice}" role="status"></p>
+  <p class="warning" th:if="${errorMessage}" th:text="${errorMessage}" role="alert"></p>
+  <section class="editor">
+    <a class="back" href="/admin">← Admin console</a>
+    <h1 th:text="${id == null ? 'Create category' : 'Edit category'}"></h1>
+    <form action="/admin/categories/save" method="post" data-confirm="Save this category?">
+      <input th:replace="~{fragments :: key}">
+      <input type="hidden" name="id" th:if="${id != null}" th:value="${id}">
+      <label for="name">Category name</label>
+      <input id="name" name="name" required maxlength="50" th:value="${name}">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="4" maxlength="220" required th:text="${description}"></textarea>
+      <div class="actions"><button>Save category</button><a href="/admin">Cancel</a></div>
+    </form>
+  </section>
+</main>
+<footer th:replace="~{fragments :: foot}"></footer>
+</body>
+</html>
